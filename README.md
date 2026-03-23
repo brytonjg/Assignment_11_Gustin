@@ -1,89 +1,116 @@
-## Online Bookstore – Mission 11
+## Online Bookstore - Mission 11 + Extension
 
-This repo contains a simple fullstack bookstore app for IS 413 Mission 11.
+This repository contains the IS 413 bookstore app built with ASP.NET Core API + React.
 
-- **Backend**: ASP.NET Core Web API (.NET 10 SDK) with Entity Framework Core and SQLite
-- **Frontend**: React + TypeScript + Vite with Bootstrap styling
-- **Database**: Existing `Bookstore.sqlite` file (pre-seeded with books)
+- Backend: ASP.NET Core Web API (.NET 10), Entity Framework Core, SQLite
+- Frontend: React + TypeScript + Vite
+- Database: `Bookstore.sqlite` (pre-seeded)
 
-### Folder structure
+## Mission 11 Context (from assignment PDF)
 
-- `backend/Bookstore.Api` – Web API project
-  - `Models/Book.cs` – Book entity (matches the SQLite table)
-  - `Data/BookstoreContext.cs` – EF Core `DbContext`
-  - `Controllers/BooksController.cs` – `/api/books` endpoint with paging and sorting
-- `frontend/` – Vite React + TypeScript app
-  - `src/App.tsx` – Top-level layout
-  - `src/components/BookList.tsx` – Book table with pagination and sorting
-  - `src/api/booksApi.ts` – Small API helper for fetching books
-  - `src/types/Book.ts` – Shared TypeScript types
+Mission #11 requires:
 
-### Database location
+- Build an online bookstore app using ASP.NET Core API + React
+- Connect to the provided pre-populated SQLite database
+- Ensure model fields match the database table
+- Display all required book fields:
+  - Title
+  - Author
+  - Publisher
+  - ISBN
+  - Classification/Category
+  - Number of Pages
+  - Price
+- Add pagination (5 books per page by default)
+- Let user change results per page
+- Add sorting by book title (`#notcoveredinthevideos`)
+- Style the page using Bootstrap
+- Submit GitHub repo link through Learning Suite
 
-The SQLite file lives in the repo root and is already named:
+## Mission 11 Extension Context (additional instructions)
 
-- `Bookstore.sqlite`
+Continue the existing Mission 11 project and add:
 
-The backend connection string in `backend/Bookstore.Api/appsettings.json` points to:
+- Category filtering (for example, Biography, Self-Help, etc.)
+- Pagination/page count must adjust based on selected category
+- Shopping cart:
+  - Add books to cart
+  - Update quantity, price, subtotal, and total
+  - Persist cart data for the session while user navigates
+  - Include "Continue Shopping" to return to where user left off
+  - Show cart summary on the main book list page
+- Use Bootstrap Grid to arrange the website
+- Add two Bootstrap features not previously covered in videos
+- In Learning Suite submission comments, explicitly state which Bootstrap attributes/features were used and where they appear
 
-- `Data Source=../../Bookstore.sqlite`
+Selected "new Bootstrap" features in this implementation:
 
-You do **not** need to create or migrate the database – it is pre-created and seeded.
+- `badge` (cart item count in cart summary)
+- `toast` (confirmation message when adding a book to cart)
 
-### How to run the backend
+## Folder Structure
 
-1. Open a terminal in the `backend/Bookstore.Api` folder.
+- `backend/Bookstore.Api`
+  - `Controllers/BooksController.cs` - books API, paging/sorting/filtering
+  - `Data/BookstoreContext.cs` - EF Core DbContext
+  - `Models/Book.cs` - book model
+- `backend/Bookstore.Api.Tests`
+  - Fast xUnit tests for category filtering + pagination behavior
+- `frontend`
+  - `src/components/BookList.tsx` - main list, filters, cart summary, cart view
+  - `src/api/booksApi.ts` - frontend API helper
+  - `src/utils/cartUtils.ts` - cart calculations/session persistence helpers
+  - `src/utils/cartUtils.test.ts` - fast Vitest tests for cart logic
+
+## Run the App
+
+### Backend
+
+1. Open terminal in `backend/Bookstore.Api`
 2. Run:
 
-   ```bash
-   dotnet run
-   ```
+```bash
+dotnet run
+```
 
-3. By default the app will listen on HTTPS. Make sure the URL matches the `API_BASE_URL` in the frontend (`frontend/src/api/booksApi.ts`). Right now it is set to:
+### Frontend
 
-   ```ts
-   const API_BASE_URL = 'https://localhost:5001'
-   ```
+1. Open terminal in `frontend`
+2. Install dependencies (first time):
 
-   If your backend runs on a different port (for example, `https://localhost:7053`), update that constant to match.
+```bash
+npm install
+```
 
-4. Test the API in a browser or tool like Postman:
+3. Run Vite:
 
-   - `GET https://localhost:5001/api/books?page=1&pageSize=5`
+```bash
+npm run dev
+```
 
-   You should see JSON data with `items`, `totalCount`, `page`, and `pageSize`.
+4. Open the local URL printed by Vite (usually `http://localhost:5173`)
 
-### How to run the frontend
+## Run Fast Tests
 
-1. Open a second terminal in the `frontend` folder.
-2. Install dependencies (only needed the first time):
+### Backend tests
 
-   ```bash
-   npm install
-   ```
+```bash
+cd backend/Bookstore.Api.Tests
+dotnet test
+```
 
-3. Start the Vite dev server:
+### Frontend tests
 
-   ```bash
-   npm run dev
-   ```
+```bash
+cd frontend
+npm test
+```
 
-4. Open the URL Vite prints (usually `http://localhost:5173`) in your browser.
+## Learning Suite Comment (required rubric note)
 
-You should see:
+Use a comment like this with your submission link:
 
-- A Bootstrap-styled page titled **Online Bookstore**
-- A table showing books from the database
-- Pagination controls (Previous / Next + page count)
-- A **Results per page** dropdown (5, 10, 25)
-- A clickable **Title** column header that cycles sorting:
-  - No sort → ascending (A–Z) → descending (Z–A) → no sort
-
-### Assignment checklist
-
-- **All fields displayed**: Title, Author, Publisher, ISBN, Classification, Category, Number of Pages, Price.
-- **Pagination**: 5 books per page by default; user can flip pages.
-- **Change page size**: Dropdown lets the user switch between 5, 10, and 25 results per page.
-- **Sorting**: Clicking the Title header sorts by book title (ascending/descending).
-- **Styling**: Page uses Bootstrap classes for a clean, simple look.
+"Two Bootstrap features not covered in the videos:
+1) `badge` - used in the cart summary card on the main book list page to show item count.
+2) `toast` - used in the top-right notification when a user adds a book to the cart."
 

@@ -2,12 +2,12 @@ import BookList from './components/BookList'
 
 function App() {
   return (
-    <div className="container mt-4">
+    <div className="container-fluid px-4 mt-4">
       <div className="row mb-4">
         <div className="col">
           <h1 className="mb-2">Online Bookstore</h1>
           <p className="text-muted">
-            Browse books with pagination, adjustable page size, and sorting by title.
+            Browse books, filter by category, and add books to a session cart.
           </p>
         </div>
       </div>
