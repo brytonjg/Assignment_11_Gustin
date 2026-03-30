@@ -4,7 +4,7 @@ This repository contains the IS 413 bookstore app built with ASP.NET Core API + 
 
 - Backend: ASP.NET Core Web API (.NET 10), Entity Framework Core, SQLite
 - Frontend: React + TypeScript + Vite
-- Database: `Bookstore.sqlite` (pre-seeded)
+- Database: `backend/Bookstore.Api/Bookstore.sqlite` (pre-seeded)
 
 ## Mission 11 Context (from assignment PDF)
 
