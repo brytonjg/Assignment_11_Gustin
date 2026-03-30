@@ -60,6 +60,102 @@ public class BooksController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// Returns one book by primary key. Uses <c>{id:int}</c> so <c>/api/books/categories</c> still routes to categories.
+    /// </summary>
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(Book), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<Book>> GetBookById(int id)
+    {
+        var book = await _context.Books.FindAsync(id);
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(book);
+    }
+
+    /// <summary>
+    /// Creates a new book. The database assigns <see cref="Book.BookId"/>; send 0 or omit it in JSON.
+    /// </summary>
+    [HttpPost]
+    [ProducesResponseType(typeof(Book), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<Book>> CreateBook([FromBody] Book book)
+    {
+        if (string.IsNullOrWhiteSpace(book.Title))
+        {
+            return BadRequest("Title is required.");
+        }
+
+        // Let SQLite generate the primary key on insert.
+        book.BookId = 0;
+
+        _context.Books.Add(book);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetBookById), new { id = book.BookId }, book);
+    }
+
+    /// <summary>
+    /// Replaces editable fields on an existing book. Route <paramref name="id"/> is the source of truth for which row updates.
+    /// </summary>
+    [HttpPut("{id:int}")]
+    [ProducesResponseType(typeof(Book), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<Book>> UpdateBook(int id, [FromBody] Book book)
+    {
+        if (string.IsNullOrWhiteSpace(book.Title))
+        {
+            return BadRequest("Title is required.");
+        }
+
+        if (book.BookId != 0 && book.BookId != id)
+        {
+            return BadRequest("Body bookId must match the route id.");
+        }
+
+        var existing = await _context.Books.FindAsync(id);
+        if (existing is null)
+        {
+            return NotFound();
+        }
+
+        existing.Title = book.Title;
+        existing.Author = book.Author;
+        existing.Publisher = book.Publisher;
+        existing.Isbn = book.Isbn;
+        existing.Classification = book.Classification;
+        existing.Category = book.Category;
+        existing.PageCount = book.PageCount;
+        existing.Price = book.Price;
+
+        await _context.SaveChangesAsync();
+        return Ok(existing);
+    }
+
+    /// <summary>
+    /// Deletes a book by primary key.
+    /// </summary>
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteBook(int id)
+    {
+        var book = await _context.Books.FindAsync(id);
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        _context.Books.Remove(book);
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
     [HttpGet("categories")]
     public async Task<ActionResult<List<string>>> GetCategories()
     {

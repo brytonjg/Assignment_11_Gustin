@@ -48,3 +48,79 @@ export async function fetchCategories(): Promise<string[]> {
   return (await response.json()) as string[]
 }
 
+export async function getBook(id: number): Promise<Book> {
+  const response = await fetch(`${API_BASE_URL}/api/books/${id}`)
+
+  if (response.status === 404) {
+    throw new Error('Book not found.')
+  }
+  if (!response.ok) {
+    throw new Error(`Error loading book: ${response.statusText}`)
+  }
+
+  return (await response.json()) as Book
+}
+
+export async function createBook(book: Book): Promise<Book> {
+  const payload = { ...book, bookId: 0 }
+  const response = await fetch(`${API_BASE_URL}/api/books`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+
+  if (!response.ok) {
+    const message = await tryReadErrorMessage(response)
+    throw new Error(message ?? `Error creating book: ${response.statusText}`)
+  }
+
+  return (await response.json()) as Book
+}
+
+export async function updateBook(id: number, book: Book): Promise<Book> {
+  const payload = { ...book, bookId: id }
+  const response = await fetch(`${API_BASE_URL}/api/books/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+
+  if (response.status === 404) {
+    throw new Error('Book not found.')
+  }
+  if (!response.ok) {
+    const message = await tryReadErrorMessage(response)
+    throw new Error(message ?? `Error updating book: ${response.statusText}`)
+  }
+
+  return (await response.json()) as Book
+}
+
+export async function deleteBook(id: number): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/api/books/${id}`, {
+    method: 'DELETE',
+  })
+
+  if (response.status === 404) {
+    throw new Error('Book not found.')
+  }
+  if (!response.ok) {
+    throw new Error(`Error deleting book: ${response.statusText}`)
+  }
+}
+
+async function tryReadErrorMessage(response: Response): Promise<string | null> {
+  try {
+    const text = await response.text()
+    if (!text) return null
+    try {
+      const data = JSON.parse(text) as { title?: string; message?: string }
+      return data.title ?? data.message ?? text
+    } catch {
+      return text
+    }
+  } catch {
+    return null
+  }
+}
+

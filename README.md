@@ -57,8 +57,11 @@ Selected "new Bootstrap" features in this implementation:
 - `backend/Bookstore.Api.Tests`
   - Fast xUnit tests for category filtering + pagination behavior
 - `frontend`
+  - `src/App.tsx` - React Router: `/` bookstore, `/adminbooks` admin CRUD
   - `src/components/BookList.tsx` - main list, filters, cart summary, cart view
-  - `src/api/booksApi.ts` - frontend API helper
+  - `src/components/AdminBooks.tsx` - admin add/edit/delete books (Mission 13)
+  - `public/routes.json` - SPA fallback for Azure (all paths serve `index.html`)
+  - `src/api/booksApi.ts` - frontend API helper (GET/POST/PUT/DELETE books)
   - `src/utils/cartUtils.ts` - cart calculations/session persistence helpers
   - `src/utils/cartUtils.test.ts` - fast Vitest tests for cart logic
 

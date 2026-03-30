@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Bookstore.Api.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+771c4f2eed29d52dc44b0cd23c8e0ca7b654ce71")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+765c87787953cfad6016f9e19754ed2192b9149e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Bookstore.Api.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Bookstore.Api.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
