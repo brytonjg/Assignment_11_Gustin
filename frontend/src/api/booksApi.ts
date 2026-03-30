@@ -1,6 +1,6 @@
 import type { Book, PagedResult } from '../types/Book'
 
-const API_BASE_URL = 'https://mission13gustin-dyfbe0cgdbbedhf5.westus2-01.azurewebsites.net/api'
+const API_BASE_URL = 'https://mission13gustin-dyfbe0cgdbbedhf5.westus2-01.azurewebsites.net'
 
 export interface FetchBooksParams {
   page: number
